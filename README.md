@@ -16,3 +16,24 @@ Thin wrapper only: no bundled dataset, no paid data shipped; the gate above issu
 ---
 
 This repository carries no published SKU binding at this time. The dataset card previously hosted here was bound to a SKU that did not match this repository's subject matter (alphabetical batch assignment), so it has been withdrawn pending subject-matter verification.
+
+---
+
+## Instant remote SQL + MCP 676-shard teaser (2027-01)
+
+Zero-download statutory screening: 676 base26 shards (`aa`–`zz`), desensitized (no names, no addresses, no natural persons), `<= 5` sample rows per SKU, every hit embeds a one-click `paddle_checkout_url` (`?src=mcp_sql_<shard>`).
+
+```sql
+-- DuckDB one-liner (HTTP range, no login)
+SELECT entity_fingerprint, norm_org_prefix, n_jur, n_vert, total_rows, tags, paddle_checkout_url
+FROM read_parquet('https://determinationdata.com/api/teaser-v24/law.parquet')
+WHERE tags = 'CROSS_AGENCY_CONTAGION' ORDER BY total_rows DESC LIMIT 50;
+```
+
+```bash
+# MCP one-liner (<= 50 rows/call, executive_risk_summary on top, checkout link on every hit)
+npx -y determinationdata-statutory-desk@latest shard --circle law
+```
+
+Top-6 circles: law / audit / eia / med / act / mar. Authority packs (methodology whitepaper + CITATION.cff + 25-row sample): Zenodo draft DOIs 10.5281/zenodo.25895720, 25895726, 25895733, 25895735, 25895739, 25895746.
+
